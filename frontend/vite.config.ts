@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+export default defineConfig({ plugins: [vue()], test: { environment: 'jsdom', coverage: { provider: 'v8', thresholds: { lines: 70, statements: 70, functions: 70, branches: 70 } } } });
