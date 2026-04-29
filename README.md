@@ -1,35 +1,50 @@
-# SIAE Mobile-First Design System
+# SIAE+ Registration App (Vue 3 + Capacitor + Express TS)
 
-Vue 3 + TypeScript + Vite library with Tailwind v4. Includes a small playground and unit tests.
+## Struttura
+- `frontend/`: app Vue 3 mobile-first con wizard registrazione step 1-6, login e validazioni client.
+- `backend/`: API Express TypeScript con persistenza su `users.json`.
 
-## Scripts
+## Requisiti
+- Node 20+
 
-- `dev`: run playground
-- `build`: build library (ES + UMD) and types
-- `preview`: preview built playground
-- `test:unit`: run Vitest
-- `lint`: run linters
-
-## Usage (as a library)
-
-Install and import components:
-
-```ts
-import { DsButton } from '@itsiae/siae-design-system';
-import 'siae-design-system/dist/style.css';
-```
-
-This design system includes Nuxt UI styles and components as a peer dependency (`@nuxt/ui`). If you use the playground or want to use Nuxt UI components alongside our DS components in a non-Nuxt Vite app, ensure the Vite plugin is enabled and styles are imported (already wired here):
-
-```ts
-// vite.config.ts
-import ui from '@nuxt/ui/vite';
-export default defineConfig({ plugins: [vue(), ui()] });
-```
-
-## Local development
-
+## Setup backend
 ```bash
-pnpm i
-pnpm dev
+cd backend
+npm install
+cp .env.example .env
+npm run dev
 ```
+API base: `http://localhost:3001`
+
+## Setup frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+App base: `http://localhost:5173`
+
+## Variabili ambiente backend
+- `PORT` porta server (default 3001)
+- `JWT_SECRET` segreto firma JWT
+
+## Endpoint
+- `POST /api/register`
+  - Input: `{ firstName,lastName,taxCode,email,password,phone,address,photoBase64?,repertoires[] }`
+  - Output: `201` utente creato; `409` utente già esistente; `400` payload non valido.
+- `POST /api/login`
+  - Input: `{ email,password }`
+  - Output: `200 { token }`; `401` credenziali non valide; `400` payload non valido.
+
+## Sicurezza
+- Password hashate con bcryptjs.
+- JWT con scadenza 1 ora.
+- Token frontend salvato solo in memoria (Pinia store).
+- Nessun uso di database: solo `backend/users.json` via `fs`.
+
+## Test frontend
+```bash
+cd frontend
+npm test
+```
+Coverage target configurato al 70%.
